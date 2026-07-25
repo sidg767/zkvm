@@ -3,7 +3,7 @@ mod memory;
 mod program;
 mod stack;
 mod vm;
-
+mod trace;
 use program::sample_program;
 use vm::VM;
 

@@ -1,21 +1,25 @@
 use crate::instruction::Instruction;
 use crate::memory::Memory;
 use crate::stack::Stack;
-
+use crate::trace::{ExecutionTrace, TraceRow};
 pub struct VM {
     pub pc: usize,
     pub stack: Stack,
     pub memory: Memory,
+    pub trace: ExecutionTrace,
+    cycle: usize,
 }
 
 impl VM {
     pub fn new() -> Self {
-        Self {
-            pc: 0,
-            stack: Stack::new(),
-            memory: Memory::new(),
-        }
+    Self {
+        pc: 0,
+        stack: Stack::new(),
+        memory: Memory::new(),
+        trace: ExecutionTrace::new(),
+        cycle: 0,
     }
+}
 
     pub fn run(&mut self, program: &[Instruction]) {
         loop {
@@ -75,12 +79,30 @@ impl VM {
 
                 Instruction::Halt => {
                     println!("Program halted.");
+                    self.trace.print();
                     break;
                 }
             }
 
             self.stack.print();
+            let row = TraceRow {
 
+    cycle: self.cycle,
+
+    pc: self.pc,
+
+    instruction: format!("{:?}", instruction),
+
+    stack_depth: self.stack.len(),
+
+    top: self.stack.top(),
+
+    second: self.stack.second(),
+};
+
+self.trace.add_row(row);
+
+self.cycle += 1;
             self.pc += 1;
         }
     }

@@ -38,4 +38,16 @@ impl Stack {
     pub fn print(&self) {
         println!("{:?}", self.data);
     }
+
+    pub fn top(&self) -> u64 {
+    *self.data.last().unwrap_or(&0)
+}
+
+pub fn second(&self) -> u64 {
+    if self.data.len() >= 2 {
+        self.data[self.data.len() - 2]
+    } else {
+        0
+    }
+}
 }
