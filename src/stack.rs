@@ -4,9 +4,7 @@ pub struct Stack {
 
 impl Stack {
     pub fn new() -> Self {
-        Self {
-            data: Vec::new(),
-        }
+        Self { data: Vec::new() }
     }
 
     pub fn push(&mut self, value: u64) {
@@ -40,14 +38,14 @@ impl Stack {
     }
 
     pub fn top(&self) -> u64 {
-    *self.data.last().unwrap_or(&0)
-}
-
-pub fn second(&self) -> u64 {
-    if self.data.len() >= 2 {
-        self.data[self.data.len() - 2]
-    } else {
-        0
+        *self.data.last().unwrap_or(&0)
     }
-}
+
+    pub fn second(&self) -> u64 {
+        if self.data.len() >= 2 {
+            self.data[self.data.len() - 2]
+        } else {
+            0
+        }
+    }
 }

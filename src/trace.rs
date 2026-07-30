@@ -2,14 +2,16 @@ use crate::instruction::Instruction;
 
 #[derive(Debug, Clone)]
 pub struct TraceRow {
-    pub cycle: usize,
+     pub cycle: usize,
     pub pc: usize,
-    pub instruction: String,
+
+    pub instruction: Instruction,
 
     pub stack_depth: usize,
+    pub stack_top: u64,
+    pub stack_second: u64,
 
-    pub top: u64,
-    pub second: u64,
+    pub memory: [u64; 256],
 }
 
 pub struct ExecutionTrace {
@@ -18,9 +20,7 @@ pub struct ExecutionTrace {
 
 impl ExecutionTrace {
     pub fn new() -> Self {
-        Self {
-            rows: Vec::new(),
-        }
+        Self { rows: Vec::new() }
     }
 
     pub fn add_row(&mut self, row: TraceRow) {
@@ -31,19 +31,24 @@ impl ExecutionTrace {
         println!("\n===== EXECUTION TRACE =====");
 
         println!(
-            "{:<5} {:<5} {:<15} {:<10} {:<10} {:<10}",
-            "CYC", "PC", "INST", "DEPTH", "TOP", "SECOND"
+            "{:<5} {:<5} {:<12} {:<8} {:<8} {:<8}",
+            "CYC",
+            "PC",
+            "INST",
+            "DEPTH",
+            "TOP",
+            "SECOND"
         );
 
         for row in &self.rows {
             println!(
-                "{:<5} {:<5} {:<15} {:<10} {:<10} {:<10}",
+                "{:<5} {:<5} {:<12} {:<8} {:<8} {:<8}",
                 row.cycle,
                 row.pc,
-                row.instruction,
+                format!("{:?}", row.instruction),
                 row.stack_depth,
-                row.top,
-                row.second
+                row.stack_top,
+                row.stack_second,
             );
         }
     }
